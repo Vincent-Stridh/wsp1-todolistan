@@ -17,11 +17,13 @@ class App < Sinatra::Base
       @todos = db.execute('SELECT * FROM todos')
       @private = db.execute('SELECT * FROM private')
       ap @todos
+      ap @private
       erb(:'todos/index')
     end
 
     get '/todos/:id' do |id|
       @todo = db.execute('SELECT * FROM todos WHERE id=?', id).first
+      @private = db.execute('SELECT * FROM private WHERE id=?', id).first
         erb :'todos/show'
     end
 end
