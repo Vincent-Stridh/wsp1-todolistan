@@ -14,7 +14,14 @@ class App < Sinatra::Base
     end
 
     get '/' do        
-        erb(:'todos/index')
+      @todos = db.execute('SELECT * FROM todos')
+      @private = db.execute('SELECT * FROM private')
+      ap @todos
+      erb(:'todos/index')
     end
 
+    get '/todos/:id' do |id|
+      @todo = db.execute('SELECT * FROM todos WHERE id=?', id).first
+        erb :'todos/show'
+    end
 end
