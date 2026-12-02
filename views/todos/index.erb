@@ -2,6 +2,6 @@
   <% @todos.each do |todo| %>
     <li> <a href= "/todos/<%= todo["id"]%>"> <%= todo["name"]%></a></li>
     <li><%= todo["description"]%></li>
-    <li><%= @private["type"]%></li>
+    <li><%= todo['type']%></li>
 <%end%>
 </ul>
