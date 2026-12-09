@@ -1,4 +1,7 @@
 <h2>coola saker om <%= @todo['name'] %></h2>
+<form action="/todos"><input type="submit" value="Tillbaka"></form>
+<form action="/todos/<%=@todo["id"]%>/edit" method="get"><input type="submit" value="Uppdatera"></form>
+
 <ul>
   <li>Name: <%= @todo['name'] %></li>
   <li>description: <%= @todo['description'] %></li>

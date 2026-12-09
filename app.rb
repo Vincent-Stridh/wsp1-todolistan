@@ -13,7 +13,7 @@ class App < Sinatra::Base
       return @db
     end
 
-    get '/' do        
+    get '/todos' do        
       @todos = db.execute('SELECT todos.*, private.type AS type 
       FROM todos
       INNER JOIN private ON private_id = private.id')
@@ -23,15 +23,25 @@ class App < Sinatra::Base
       erb(:'todos/index')
     end
 
-    post '/todos/:id/update' do |id|
+    get '/todos/:id/edit' do |id|
       @todo = db.execute('SELECT * FROM todos WHERE id=?', id).first
-      @private = db.execute('SELECT * FROM private WHERE id=?', id).first
+        erb :'todos/edit'
+    end
+
+    post '/todos/:id/update' do |id|
+      @todo = db.execute('UPDATE * FROM todos WHERE id=?', id).first
+      @private = db.execute('UPDATE * FROM private WHERE id=?', id).first
         erb :'todos/show'
     end
 
+    post 'todos/:id/delete' do |id|
+      db.execute('DELETE * FROM todos WHERE id=?', id).first
+        erb :'todos/show'
+    end
+    
     post '/todos/new' do 
-      db.execute('INSERT INTO todos (name, description, completed, type) VALUES (?,?,?,?)',
-        [params["todos_name"], params['todos_description'], params['todos_completed'], params['private_type']])
+      db.execute('INSERT INTO todos (name, description, private_id) VALUES (?,?,?)', 
+      [params['todo_name'], params['todo_description'], params['private_type']])
       redirect '/todos'
     end
 

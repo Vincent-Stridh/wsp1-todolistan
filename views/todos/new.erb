@@ -1,17 +1,17 @@
 <h2>Ny todo</h2>
 
 <form class="add_new" action="/todos/new" method="post">
-  <label>Todo namn: <br><input type="text" name="todo_name"></label><br>
-  <label>Beskrivning <br><input type="text" name="todo_description"></label><br>
-  <label>Färdig? <select name="todo_completed">
-    <% @todo.each do |todo| %>
-      <option value="<%= todo['id'] %>"><%= todo['completed'] %></option>
-    <% end %>
-  </select></label>
-  <label>Typ<select name="private_type">
+  <label>Todo namn: <br>
+  <input type="text" name="todo_name"></label><br>
+
+  <label>Beskrivning <br>
+  <input type="text" name="todo_description"></label><br>
+
+  <label>Typ</label>
+  <select name="private_type">
     <% @private.each do |private| %>
       <option value="<%= private['id'] %>"><%= private['type'] %></option>
     <% end %>
-  </select></label>
+  </select>
   <input type="submit" value="lägg till">
 </form>
